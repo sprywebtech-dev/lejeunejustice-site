@@ -1,0 +1,34 @@
+---
+/** Navy band with the "Check Eligibility" button. `small`: smaller type on phones (inner pages), and space below. */
+import ArrowButton from '../ui/ArrowButton.astro';
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+---
+<section class:list={['qualify', { 'qualify--small': small }]}>
+  <div class="qualify__row">
+    <div>
+      <p class="qualify__question">Were you at Camp Lejeune between 1953 and 1987?</p>
+      <p class="qualify__answer">If So, You May Already Qualify</p>
+    </div>
+    <ArrowButton href="/contact/">Check Eligibility</ArrowButton>
+  </div>
+</section>
+
+<style>
+  .qualify { padding: 40px var(--gutter); background: var(--color-navy); }
+  .qualify--small { margin-bottom: 100px; }
+  .qualify__row { display: grid; grid-template-columns: 527fr 401fr; place-items: center; gap: 32px; max-width: 960px; margin-inline: auto; }
+  .qualify__row > div { width: 100%; }
+  .qualify__question { color: var(--color-white); font: 400 1.2rem/1.5 var(--font-alt); }
+  .qualify__answer { margin-top: 20px; color: var(--color-gold); font: 400 3rem/1 var(--font-heading); }
+  @media (max-width: 1119px) {
+    .qualify:not(.qualify--small) .qualify__answer { font-size: 2.4rem; }
+  }
+  @media (max-width: 1023px) {
+    .qualify__row { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  }
+  @media (max-width: 767px) {
+    .qualify--small .qualify__question { font-size: 1rem; }
+    .qualify--small .qualify__answer { font-size: 2rem; }
+  }
+</style>

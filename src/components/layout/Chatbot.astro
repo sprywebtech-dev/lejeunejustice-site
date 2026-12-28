@@ -1,0 +1,17 @@
+---
+/** SimplyConvert chatbot ("Case Evaluation"). Leads go to the firm's SimplyConvert account. Not loaded on localhost. */
+import { SIMPLYCONVERT_HASH } from '../../data/site';
+---
+{SIMPLYCONVERT_HASH && (
+  <script is:inline define:vars={{ hash: SIMPLYCONVERT_HASH }}>
+    if (!/^(localhost|127\.)/.test(location.hostname)) {
+      window.simplyconvert_hash = hash;
+      const fiveMinutes = 3e5; // the loader address changes every 5 minutes, so browsers don't keep an old copy
+      const s = document.createElement('script');
+      s.id = '_scloader';
+      s.async = true;
+      s.src = `https://simplyconvert.com/app/embed/${Math.ceil(Date.now() / fiveMinutes) * fiveMinutes}/load.js`;
+      document.body.appendChild(s);
+    }
+  </script>
+)}

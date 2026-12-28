@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowButton from '../components/ui/ArrowButton.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Thank You - Camp Lejeune Justice Center" description="Your message has been received." noindex>
+  <section>
+    <div class="container container--center thanks">
+      <h1>Thank You</h1>
+      <p>Your message has been received! If you need to speak with us now, call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+      <ArrowButton href="/">Back To Home</ArrowButton>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks { gap: 30px; }
+</style>

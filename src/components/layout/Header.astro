@@ -1,0 +1,116 @@
+---
+import Icon from '../ui/Icon.astro';
+import { NAV, SITE } from '../../data/site';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="header" data-header>
+  <div class="topbar">
+    <ul class="topbar__list">
+      <li><Icon name="phone" size={20} /><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+      <li><Icon name="envelope" size={20} /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    </ul>
+  </div>
+  <div class="brand">
+    <div class="brand__row">
+      <a class="brand__name" href="/">{SITE.name}</a>
+      <a class="btn brand__cta" href="/contact/">Contact Us Now<Icon name="arrow-small" /></a>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="navbar__toggle">
+      <button type="button" class="burger" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+      <span class="navbar__label" aria-hidden="true">MENU</span>
+    </div>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        {NAV.map((item) => (
+          <li class="nav__item"><a class="nav__link" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 200; background: var(--color-white); }
+
+  .topbar { display: flex; align-items: center; justify-content: center; min-height: 50px; padding-inline: 15px; background: var(--color-navy); color: var(--color-white); }
+  .topbar__list { display: flex; flex-wrap: wrap; gap: 5px 25px; width: 1200px; max-width: 100%; padding-inline: 15px; font-size: 14px; font-weight: 500; }
+  .topbar__list li { display: flex; align-items: center; gap: 8px; }
+  .topbar__list a { color: inherit; font-weight: inherit; text-decoration: none; transition: color var(--transition); }
+  .topbar__list a:hover { color: var(--color-gold); }
+
+  .brand { padding: 15px; }
+  .brand__row { display: flex; align-items: center; justify-content: space-between; gap: 0 10px; max-width: 1200px; margin-inline: auto; }
+  .brand__cta { flex: none; white-space: nowrap; }
+  .brand__name { font: 600 2rem/1.4 var(--font-heading); text-decoration: none; }
+
+  .navbar { position: relative; display: flex; flex-direction: column; align-items: center; padding: 15px 12px; background: var(--color-bar); }
+  .navbar__toggle { display: none; flex-direction: column; align-items: center; }
+  .navbar__label { display: none; font-size: 13px; line-height: 1.4; }
+
+  .nav__list { display: flex; gap: 50px; }
+  .nav__item { position: relative; }
+  .nav__item + .nav__item::before { content: ''; position: absolute; left: -36px; top: 50%; height: 35%; border-left: 1px solid #a4a4a4; transform: translateY(-50%); }
+  .nav__link { position: relative; display: block; padding: 5px 0; font: 400 1.2rem/1 var(--font-heading); text-decoration: none; }
+  .nav__link::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; transform: scaleX(0); transition: transform var(--transition); }
+  .nav__link:hover::after, .nav__link[aria-current]::after { transform: scaleX(1); }
+
+  @keyframes drop-in { from { transform: translateY(-100%); } }
+
+  /* After 300px of scrolling, from 1024px up: one gray bar with the menu and the button. */
+  @media (min-width: 1024px) {
+    .is-scrolled { display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; padding: 10px 35px; background: var(--color-bar); box-shadow: 0 2px 6px 2px rgb(0 0 0 / 0.08); animation: drop-in 300ms ease; }
+    .is-returning { animation: drop-in 300ms ease; }
+    .is-scrolled .topbar, .is-scrolled .brand__name, .is-scrolled .navbar__toggle { display: none; }
+    .is-scrolled .brand { flex: none; padding: 0; }
+    .is-scrolled .navbar { flex: 0 1 927px; align-items: flex-start; padding: 0; }
+    .is-scrolled .nav__list { gap: 30px; }
+    .is-scrolled .nav__item + .nav__item::before { left: -15px; }
+    .is-scrolled .nav__link { font-size: 1rem; }
+  }
+
+  /* Below 1120px the full header has a menu button. */
+  @media (max-width: 1119px) {
+    .header:not(.is-scrolled) .navbar__toggle { display: flex; }
+    .header:not(.is-scrolled) .nav { position: absolute; inset: 100% 0 auto; display: none; max-height: calc(100dvh - 254px); overflow-y: auto; background: var(--color-white); box-shadow: 0 12px 24px rgb(0 0 0 / 0.12); }
+    .header.is-open .nav { display: block; }
+    .header:not(.is-scrolled) .nav__list { flex-direction: column; gap: 0; }
+    .header:not(.is-scrolled) .nav__item::before { display: none; }
+    .header:not(.is-scrolled) .nav__link { padding: 15px; border-top: 1px solid #e5e7eb; }
+    .header:not(.is-scrolled) .nav__link::after { display: none; }
+    .header:not(.is-scrolled) .nav__link[aria-current], .header:not(.is-scrolled) .nav__link:hover { background: #f3f4f6; }
+  }
+  @media (max-width: 1023px) {
+    .header { position: sticky; top: 0; transition: transform 300ms ease, visibility 300ms; }
+    .header.is-scrolled { transform: translateY(-100%); visibility: hidden; }
+    .navbar__toggle, .header .navbar__toggle { display: flex; }
+    .navbar__label { display: block; }
+  }
+  @media (max-width: 767px) {
+    .topbar__list { gap: 3px 15px; padding: 4px 0; }
+    .brand__name { font-size: 1.8rem; }
+  }
+  @media (max-width: 479px) {
+    .brand__name { font-size: 1.6rem; }
+    .brand__cta { padding-inline: 16px; }
+  }
+  @media (max-width: 389px) {
+    .brand__name { font-size: 1.45rem; }
+    .brand__cta { padding-inline: 12px; font-size: 0.875rem; }
+  }
+  @media (max-width: 359px) {
+    .brand__name { font-size: 1.1rem; }
+  }
+
+  .burger { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 32px; height: 4px; background: var(--color-navy); transition: transform 200ms, background-color 200ms; }
+  .burger span { position: relative; }
+  .burger span::before, .burger span::after { content: ''; position: absolute; left: 0; }
+  .burger span::before { top: -10px; }
+  .burger span::after { top: 10px; }
+  .burger[aria-expanded='true'] span { background: transparent; }
+  .burger[aria-expanded='true'] span::before { transform: translateY(10px) rotate(45deg); }
+  .burger[aria-expanded='true'] span::after { transform: translateY(-10px) rotate(-45deg); }
+</style>

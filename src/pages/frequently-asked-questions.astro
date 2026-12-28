@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowButton from '../components/ui/ArrowButton.astro';
+import { faqs } from '../data/faqs';
+---
+<BaseLayout
+  title="Frequently Asked Questions - Camp Lejeune Justice Center"
+  description="Answers to common questions about the Camp Lejeune and MCAS toxic water lawsuit: who was affected, linked health problems, VA claims and the Justice Act."
+  crumb="Frequently Asked Questions"
+  faqs={faqs}
+>
+  <section>
+    <div class="container">
+      <h1 class="faq__heading">Camp Lejeune and MCAS Toxic Water Lawsuit FAQs</h1>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary><h2>{f.question}</h2></summary>
+            <div class="faq__answer prose" set:html={f.answer} />
+          </details>
+        ))}
+      </div>
+      <div class="prose faq__more">
+        <p>Veteran’s Affairs (VA), dealt with Camp Lejeune’s contamination by four chemicals of concern, vinyl chloride and perchloroethylene. Water contamination was caused by both industrial activities at Camp Lejeune as well as a dry-cleaning facility located near the base. If a VA-insured accident leaves a person unable to work for 30 consecutive days, the VA acknowledges this. Other contaminants, such as lead contamination, toxic mixtures, and contamination with other toxic chemicals were not included.</p>
+        <p>Veterans may be eligible for compensation for eight diseases, including Parkinson’s. Health care benefits may be available to veterans and their families who have 15 serious conditions, such as miscarriage, or any other serious illness.</p>
+        <p>The U.S. Department of Veterans Affairs acknowledges the harm caused by contamination and offers benefits and compensation to those who have been affected. A lawsuit may be filed to seek legal compensation. Marine Corps Veterans continue to fight for justice for all those who have been affected by toxic waters and government cover-ups.</p>
+        <p><strong>Legal compensation may be available to you. Call 661-810-2027 or click the button below to see if you qualify.</strong></p>
+      </div>
+      <ArrowButton href="/contact/">Check Eligibility</ArrowButton>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq__heading { margin-bottom: 30px; }
+  .faq { width: 600px; max-width: 100%; margin-bottom: 30px; }
+  .faq__item { border: 2px solid #1b1b1b; }
+  .faq__item + .faq__item { margin-top: -2px; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary h2 { font-size: 20px; line-height: 26px; }
+  /* plus sign; the vertical bar goes away when the answer is open */
+  summary::after { content: ''; flex: none; width: 20px; height: 20px; background: linear-gradient(var(--color-navy) 0 0) center / 20px 5px no-repeat, linear-gradient(var(--color-navy) 0 0) center / 5px 20px no-repeat; }
+  [open] > summary::after { background: linear-gradient(var(--color-navy) 0 0) center / 18px 4px no-repeat; }
+  .faq__answer { padding: 0 16px 16px; overflow-wrap: anywhere; }
+  .faq__answer :global(ul) { margin-left: 10px; column-count: 2; list-style: disc; }
+  .faq__more { margin-bottom: 25px; }
+</style>

@@ -1,0 +1,10 @@
+# public/_redirects — Cloudflare 301 redirects for old WordPress URLs.
+/feed/                   /                    301
+/feed                    /                    301
+/category/*              /                    301
+/author/*                /                    301
+/wp-admin/*              /                    301
+/wp-admin                /                    301
+/wp-login.php            /                    301
+/sitemaps.xml            /sitemap-index.xml   301
+/sitemap_index.xml       /sitemap-index.xml   301
