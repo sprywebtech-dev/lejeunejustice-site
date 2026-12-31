@@ -1,4 +1,8 @@
 # public/_redirects — Cloudflare 301 redirects for old WordPress URLs.
+/contact-us/                     /contact/        301
+/contact-us                      /contact/        301
+/why-choose-the-blanco-law-firm/ /why-choose-us/  301
+/why-choose-the-blanco-law-firm  /why-choose-us/  301
 /feed/                   /                    301
 /feed                    /                    301
 /category/*              /                    301
